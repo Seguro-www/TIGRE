@@ -1,0 +1,5 @@
+{
+  "name": "Fortune Slots",
+  "description": "Um jogo de caça-níqueis tema dark neon inspirado no Tigrinho. Apresenta um Oráculo do Tigre místico alimentado pela API Gemini.",
+  "requestFramePermissions": []
+}

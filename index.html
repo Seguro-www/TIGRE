@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tiger's Fortune VIP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@400;500;700;900&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Montserrat', sans-serif;
+        background-color: #050208;
+        overflow-x: hidden;
+      }
+      h1, h2, h3, .font-display {
+        font-family: 'Orbitron', sans-serif;
+      }
+      
+      /* Infinite vertical scroll for spin effect */
+      @keyframes reelScroll {
+        0% { transform: translateY(-50%); }
+        100% { transform: translateY(0%); }
+      }
+
+      /* Physics-based Landing Snap (Overshoot & Lock) */
+      @keyframes landingSlide {
+        0% { transform: translateY(-120%); filter: blur(2px); }
+        60% { transform: translateY(15%); filter: blur(0); } /* Heavy drop overshoot */
+        80% { transform: translateY(-5%); } /* Elastic recoil */
+        100% { transform: translateY(0); } /* Lock */
+      }
+
+      .animate-reel-landing {
+        animation: landingSlide 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      }
+
+      /* Ticker Animation */
+      @keyframes ticker {
+        0% { transform: translateX(100%); }
+        100% { transform: translateX(-100%); }
+      }
+      .animate-ticker {
+        animation: ticker 40s linear infinite;
+      }
+
+      /* Aurora Borealis Background */
+      @keyframes aurora {
+        0% { background-position: 50% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 50% 50%; }
+      }
+      .bg-aurora {
+        background: linear-gradient(45deg, #1e1b4b, #312e81, #0f172a, #000000);
+        background-size: 400% 400%;
+        animation: aurora 15s ease infinite;
+      }
+
+      .neon-text {
+        text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px #ff00de, 0 0 30px #ff00de;
+      }
+      
+      .text-gold-gradient {
+        background: linear-gradient(to bottom, #fef08a, #eab308, #a16207);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        color: transparent;
+      }
+
+      /* Shine Effect for Jackpot */
+      @keyframes shine {
+        0% { background-position: -200% center; }
+        100% { background-position: 200% center; }
+      }
+      .animate-shine {
+        background: linear-gradient(
+          to right,
+          #fbbf24 20%,
+          #fff 40%,
+          #fff 60%,
+          #fbbf24 80%
+        );
+        background-size: 200% auto;
+        color: #000;
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: shine 3s linear infinite;
+      }
+
+      .glass-panel {
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      /* Falling Gold Particles */
+      @keyframes fall {
+        0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+      }
+      .particle {
+        position: absolute;
+        top: -20px;
+        will-change: transform;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-aurora min-h-screen text-white">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
